@@ -5,12 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diabetes Prediction AI</title>
     <style>
-        /* General Styles */
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --unit-bg: #f8fafc;
+            --focus-ring: rgba(15, 118, 110, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f2f6;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+            color: var(--text);
             margin: 0;
-            padding: 0;
+            padding: 24px 16px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -18,94 +34,205 @@
         }
 
         .container {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color: var(--card);
+            padding: 2rem 2.25rem;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
             width: 100%;
-            max-width: 600px;
+            max-width: 720px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ccfbf1;
+            color: #0f766e;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
         }
 
         h1 {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 1.5rem;
+            margin: 0 0 6px 0;
+            font-size: 1.75rem;
+            color: var(--text);
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
         }
 
         label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
         }
 
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        .input-group {
+            display: flex;
+            align-items: stretch;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        input:focus {
+        .input-group:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .input-group input {
+            flex: 1;
+            min-width: 0;
+            border: none;
             outline: none;
-            border-color: #4CAF50;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: transparent;
+        }
+
+        .unit {
+            display: flex;
+            align-items: center;
+            padding: 0 11px;
+            background-color: var(--unit-bg);
+            border-left: 1px solid #e2e8f0;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .hint {
+            margin-top: 5px;
+            font-size: 0.76rem;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
         }
 
         .submit-btn {
-            width: 100%;
-            padding: 12px;
-            background-color: #ff4b4b; /* Streamlit Red color */
-            color: white;
+            flex: 1;
+            padding: 13px 18px;
+            background-color: var(--primary);
+            color: #ffffff;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 20px;
-            transition: background 0.3s;
+            transition: background-color 0.2s, transform 0.1s;
         }
 
         .submit-btn:hover {
-            background-color: #ff3333;
+            background-color: var(--primary-hover);
         }
 
-        /* Result Styles */
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        .secondary-btn {
+            padding: 13px 16px;
+            background-color: #f8fafc;
+            color: #334155;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .secondary-btn:hover {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
         .result-box {
-            margin-top: 20px;
-            padding: 15px;
+            margin-top: 22px;
+            padding: 16px 18px;
             text-align: center;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 1.2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
         }
 
         .success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
         }
 
         .danger {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .error {
-            background-color: #fff3cd;
-            color: #856404;
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
         }
 
-        /* Responsive */
-        @media (max-width: 500px) {
+        .error {
+            background-color: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .disclaimer {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem 1.25rem;
+            }
             .form-grid {
                 grid-template-columns: 1fr;
+            }
+            .actions {
+                flex-direction: column;
             }
         }
     </style>
@@ -113,49 +240,102 @@
 <body>
 
     <div class="container">
-        <h1>🏥 Diabetes Predictor</h1>
-        <p style="text-align:center; color:#666; margin-bottom: 20px;">Enter patient details to predict diabetes probability.</p>
-        
-        <form action="{{ url_for('predict') }}" method="post">
+        <div class="header">
+            <span class="badge">Random Forest ML Model</span>
+            <h1>Diabetes Risk Predictor</h1>
+            <p class="subtitle">Enter clinical measurements below to predict diabetes outcome.</p>
+        </div>
+
+        <form action="{{ url_for('predict') }}" method="post" id="predictionForm">
             <div class="form-grid">
-                <div>
-                    <label>Pregnancies</label>
-                    <input type="number" name="pregnancies" required placeholder="e.g. 0">
-                </div>
-                <div>
-                    <label>Glucose Level</label>
-                    <input type="number" name="glucose" required placeholder="e.g. 120">
+
+                <div class="field">
+                    <label for="pregnancies">Pregnancies</label>
+                    <div class="input-group">
+                        <input type="number" id="pregnancies" name="pregnancies" min="0" max="20" step="1"
+                               value="{{ request.form.get('pregnancies', '') }}" required placeholder="e.g. 3">
+                        <span class="unit">count</span>
+                    </div>
+                    <span class="hint">Number of times pregnant (Dataset: 0–17)</span>
                 </div>
 
-                <div>
-                    <label>Blood Pressure</label>
-                    <input type="number" name="bloodpressure" required placeholder="e.g. 70">
-                </div>
-                <div>
-                    <label>Skin Thickness</label>
-                    <input type="number" name="skinthickness" required placeholder="e.g. 20">
-                </div>
-
-                <div>
-                    <label>Insulin</label>
-                    <input type="number" name="insulin" required placeholder="e.g. 79">
-                </div>
-                <div>
-                    <label>BMI</label>
-                    <input type="number" step="0.1" name="bmi" required placeholder="e.g. 32.0">
+                <div class="field">
+                    <label for="glucose">Plasma Glucose</label>
+                    <div class="input-group">
+                        <input type="number" id="glucose" name="glucose" min="0" max="300" step="1"
+                               value="{{ request.form.get('glucose', '') }}" required placeholder="e.g. 117">
+                        <span class="unit">mg/dL</span>
+                    </div>
+                    <span class="hint">2-hr oral glucose test (Dataset: 44–199)</span>
                 </div>
 
-                <div>
-                    <label>Diabetes Pedigree Function</label>
-                    <input type="number" step="0.001" name="dpf" required placeholder="e.g. 0.47">
+                <div class="field">
+                    <label for="bloodpressure">Blood Pressure</label>
+                    <div class="input-group">
+                        <input type="number" id="bloodpressure" name="bloodpressure" min="0" max="200" step="1"
+                               value="{{ request.form.get('bloodpressure', '') }}" required placeholder="e.g. 72">
+                        <span class="unit">mm Hg</span>
+                    </div>
+                    <span class="hint">Diastolic blood pressure (Dataset: 24–122)</span>
                 </div>
-                <div>
-                    <label>Age</label>
-                    <input type="number" name="age" required placeholder="e.g. 33">
+
+                <div class="field">
+                    <label for="skinthickness">Skin Thickness</label>
+                    <div class="input-group">
+                        <input type="number" id="skinthickness" name="skinthickness" min="0" max="120" step="1"
+                               value="{{ request.form.get('skinthickness', '') }}" required placeholder="e.g. 29">
+                        <span class="unit">mm</span>
+                    </div>
+                    <span class="hint">Triceps skin fold thickness (Dataset: 7–99)</span>
                 </div>
+
+                <div class="field">
+                    <label for="insulin">Serum Insulin</label>
+                    <div class="input-group">
+                        <input type="number" id="insulin" name="insulin" min="0" max="900" step="1"
+                               value="{{ request.form.get('insulin', '') }}" required placeholder="e.g. 125">
+                        <span class="unit">&micro;U/mL</span>
+                    </div>
+                    <span class="hint">2-hr serum insulin level (Dataset: 14–846)</span>
+                </div>
+
+                <div class="field">
+                    <label for="bmi">Body Mass Index (BMI)</label>
+                    <div class="input-group">
+                        <input type="number" id="bmi" name="bmi" min="0" max="80" step="0.1"
+                               value="{{ request.form.get('bmi', '') }}" required placeholder="e.g. 32.3">
+                        <span class="unit">kg/m&sup2;</span>
+                    </div>
+                    <span class="hint">Weight / height&sup2; (Dataset: 18.2–67.1)</span>
+                </div>
+
+                <div class="field">
+                    <label for="dpf">Diabetes Pedigree Function</label>
+                    <div class="input-group">
+                        <input type="number" id="dpf" name="dpf" min="0" max="3" step="0.001"
+                               value="{{ request.form.get('dpf', '') }}" required placeholder="e.g. 0.373">
+                        <span class="unit">score</span>
+                    </div>
+                    <span class="hint">Genetic history score (Dataset: 0.078–2.420)</span>
+                </div>
+
+                <div class="field">
+                    <label for="age">Age</label>
+                    <div class="input-group">
+                        <input type="number" id="age" name="age" min="1" max="120" step="1"
+                               value="{{ request.form.get('age', '') }}" required placeholder="e.g. 29">
+                        <span class="unit">years</span>
+                    </div>
+                    <span class="hint">Patient age in years (Dataset: 21–81)</span>
+                </div>
+
             </div>
 
-            <button type="submit" class="submit-btn">Predict Result</button>
+            <div class="actions">
+                <button type="submit" class="submit-btn">Predict Result</button>
+                <button type="button" class="secondary-btn" onclick="fillSample()">Fill Sample</button>
+                <a href="{{ url_for('home') }}" class="secondary-btn">Reset</a>
+            </div>
         </form>
 
         {% if prediction_text %}
@@ -163,7 +343,29 @@
             {{ prediction_text }}
         </div>
         {% endif %}
+
+        <p class="disclaimer">
+            For educational demonstration only — predictions are not a substitute for professional medical advice.
+        </p>
     </div>
+
+    <script>
+        function fillSample() {
+            const sample = {
+                pregnancies: 2,
+                glucose: 120,
+                bloodpressure: 72,
+                skinthickness: 29,
+                insulin: 125,
+                bmi: 32.0,
+                dpf: 0.472,
+                age: 33
+            };
+            for (const [id, val] of Object.entries(sample)) {
+                document.getElementById(id).value = val;
+            }
+        }
+    </script>
 
 </body>
 </html>
